@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>日语打卡 · 13 个月</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#0a0e17; --card:#131a29; --card2:#0f1522; --line:#212b3f;
+  --tx:#e7ecf5; --mu:#8791a8; --ac:#6c8cff; --ok:#35d39a; --wn:#ffb545;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--tx)}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px;line-height:1.5;
+  padding-bottom:calc(72px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:680px;margin:0 auto}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(10,14,23,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:10px 16px 12px;
+  padding-top:calc(10px + env(safe-area-inset-top));
+}
+.hrow{display:flex;align-items:center;gap:8px}
+.hbtn{
+  width:36px;height:36px;flex:0 0 36px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--tx);font-size:18px;line-height:1;cursor:pointer;
+}
+.hbtn:disabled{opacity:.25;cursor:default}
+.hmid{flex:1;text-align:center;line-height:1.15}
+.hmid .d1{font-size:19px;font-weight:650;letter-spacing:.3px}
+.hmid .d2{font-size:12px;color:var(--mu);margin-top:2px}
+.hstats{display:flex;gap:6px;margin-top:10px}
+.hstat{
+  flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:6px 4px;text-align:center;
+}
+.hstat b{display:block;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+.hstat span{display:block;font-size:10.5px;color:var(--mu);margin-top:1px}
+.hprog{display:flex;align-items:center;gap:10px;margin-top:10px}
+.hbar{flex:1;height:6px;border-radius:99px;background:#1a2233;overflow:hidden}
+.hbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#4a72c0,#6c8cff);transition:width .25s}
+.hcount{font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+
+/* ---------- tabs ---------- */
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;
+  display:flex;justify-content:center;
+  background:rgba(10,14,23,.94);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+nav .in{display:flex;width:100%;max-width:680px}
+nav button{
+  flex:1;background:none;border:0;color:var(--mu);font-size:12px;font-weight:600;
+  padding:10px 0 9px;cursor:pointer;font-family:inherit;
+}
+nav button .ic{display:block;font-size:18px;margin-bottom:1px;line-height:1.1}
+nav button.on{color:var(--ac)}
+
+/* ---------- sections ---------- */
+main{padding:14px 16px 24px}
+section{margin-bottom:16px}
+section > h2{
+  font-size:12.5px;font-weight:650;color:var(--mu);letter-spacing:.06em;
+  margin:0 0 8px 4px;text-transform:uppercase;
+}
+.block{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;
+}
+.block.now{border-color:#3b5290;box-shadow:0 0 0 1px rgba(108,140,255,.18)}
+
+/* ---------- task ---------- */
+.task{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;cursor:pointer;user-select:none;
+  border-bottom:1px solid #1a2234;
+  transition:background .12s;
+}
+.task:last-child{border-bottom:0}
+.task:active{background:#18202f}
+.task .box{
+  width:22px;height:22px;flex:0 0 22px;border-radius:7px;
+  border:1.8px solid #38445c;display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#0a0e17;transition:all .12s;
+}
+.task.on .box{background:var(--ok);border-color:var(--ok)}
+.task .txt{flex:1;min-width:0}
+.task .n{display:block;font-size:14.5px;font-weight:550}
+.task .s{display:block;font-size:11.5px;color:var(--mu);margin-top:1px}
+.task .min{font-size:11px;color:var(--mu);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.task.on .n{color:#9fb0cc;text-decoration:line-through;text-decoration-color:#3a4a66}
+.task.on .s{opacity:.6}
+.task.opt .box{border-style:dashed}
+.task.opt .n{color:var(--mu)}
+
+/* ---------- misc ---------- */
+.hint{font-size:12px;color:var(--mu);margin:8px 4px;line-height:1.6}
+textarea{
+  width:100%;min-height:86px;resize:vertical;background:var(--card2);
+  border:1px solid var(--line);border-radius:12px;color:var(--tx);
+  padding:11px 13px;font-family:inherit;font-size:14px;line-height:1.6;
+}
+textarea:focus,input:focus{outline:none;border-color:#3f5590}
+input[type=text],input[type=password]{
+  width:100%;background:var(--card2);border:1px solid var(--line);border-radius:11px;
+  color:var(--tx);padding:10px 12px;font-family:inherit;font-size:13.5px;
+}
+.field{display:block;margin:0 0 10px}
+.field > span{display:block;font-size:11.5px;color:var(--mu);margin:0 2px 5px}
+.btn{
+  background:var(--ac);color:#08101f;border:0;border-radius:11px;
+  padding:10px 14px;font-size:13.5px;font-weight:650;cursor:pointer;font-family:inherit;
+}
+.btn.ghost{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pad{padding:14px}
+
+.banner{
+  display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r);
+  border:1px solid var(--line);background:var(--card);margin-bottom:14px;
+}
+.banner .dot{width:9px;height:9px;border-radius:99px;background:#3a4a66;flex:0 0 9px}
+.banner.ok .dot{background:var(--ok);box-shadow:0 0 10px rgba(53,211,154,.6)}
+.banner .bt{flex:1}
+.banner .bt b{display:block;font-size:13.5px}
+.banner .bt span{display:block;font-size:11.5px;color:var(--mu);margin-top:1px}
+.banner .tag{font-size:11px;font-weight:700;color:var(--mu);letter-spacing:.05em}
+.banner.ok .tag{color:var(--ok)}
+
+/* heatmap */
+.heatwrap{overflow-x:auto;padding:14px}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;min-width:0}
+.heat i{width:100%;min-width:9px;aspect-ratio:1;border-radius:2.5px;background:#182032;display:block}
+.heat i.l1{background:#2b3f68}
+.heat i.l2{background:#43639f}
+.heat i.l3{background:#6c8cff}
+.heatlegend{display:flex;align-items:center;gap:4px;margin-top:10px;font-size:10.5px;color:var(--mu);justify-content:flex-end}
+.heatlegend i{width:10px;height:10px;border-radius:2px;background:#182032;display:block}
+.heatlegend i.l1{background:#2b3f68}
+.heatlegend i.l2{background:#43639f}
+.heatlegend i.l3{background:#6c8cff}
+
+/* milestone */
+.ms{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #1a2234}
+.ms:last-child{border-bottom:0}
+.ms .d{font-size:11px;color:var(--mu);font-variant-numeric:tabular-nums;flex:0 0 52px}
+.ms .t{flex:1;font-size:13.5px}
+.ms .n{font-size:11px;color:var(--mu);font-variant-numeric:tabular-nums}
+.ms.next{background:rgba(108,140,255,.08)}
+.ms.next .t{color:#a9bdff;font-weight:600}
+.ms.next .n{color:#8fa4e0}
+.ms.past .t{color:#5a6480}
+.ms.past .d{color:#414c64}
+
+/* stat grid */
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.scell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.scell b{display:block;font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2}
+.scell span{display:block;font-size:11px;color:var(--mu);margin-top:2px}
+.scell.good b{color:var(--ok)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="hrow">
+      <button class="hbtn" id="prev" aria-label="前一天">‹</button>
+      <div class="hmid">
+        <div class="d1" id="hdate">—</div>
+        <div class="d2" id="hdow">—</div>
+      </div>
+      <button class="hbtn" id="next" aria-label="后一天">›</button>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><b id="hstreak">0</b><span>连续打卡</span></div>
+      <div class="hstat"><b id="hleft">0</b><span>距 N2 天</span></div>
+      <div class="hstat"><b id="hpct">0%</b><span>13 个月进度</span></div>
+    </div>
+    <div class="hprog">
+      <div class="hbar"><i id="hbar"></i></div>
+      <div class="hcount" id="hcount">0/0</div>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <nav><div class="in">
+    <button data-tab="today" class="on"><span class="ic">◉</span>今日</button>
+    <button data-tab="stats"><span class="ic">▤</span>统计</button>
+    <button data-tab="more"><span class="ic">⚙</span>设置</button>
+  </div></nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
